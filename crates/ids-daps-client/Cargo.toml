@@ -3,7 +3,7 @@ edition = "2021"
 
 name = "ids-daps-client"
 description = "A client to connect with the IDS DAPS."
-version = "0.3.0"
+version = "0.3.1"
 license = "Apache-2.0"
 repository = "https://github.com/truzzt/ids-daps-client-rs"
 readme = "README.md"
@@ -18,16 +18,16 @@ async-lock = "3.4.0"
 async-trait = "0.1.81"
 chrono = { version = "0.4.38", default-features = false, features = ["clock"] }
 derive_builder = "0.20.0"
-jsonwebtoken = "9.3.0"
+jsonwebtoken = { version = "10.0.0", features = ["aws_lc_rs"] }
 reqwest = { version = "0.12.5", features = ["json", "http2"], optional = true}
 serde = { version = "1", features = ["derive"] }
-thiserror = "1"
+thiserror = "2"
 tracing = "0.1.40"
 url = "2.5.4"
 uuid = { version = "1.10.0", features = ["v4"] }
 
 [dev-dependencies]
-testcontainers = { version = "0.23" }
+testcontainers = { version = "0.25" }
 tokio = { version = "1.39.2", features = ["macros", "rt-multi-thread"] }
 tracing-subscriber = { version = "0.3.18", features = ["env-filter"] }
 
