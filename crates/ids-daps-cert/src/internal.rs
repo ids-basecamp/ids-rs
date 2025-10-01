@@ -56,12 +56,16 @@ pub(super) fn rsa_exponent_and_modulus<'a>(
     }
 
     // Extract Exponent (e) and Modulus (n)
-    if let Ok(rsa) = public_key.rsa() {
-        Ok((
-            std::borrow::Cow::from(rsa.e().to_vec()),
-            std::borrow::Cow::from(rsa.n().to_vec()),
-        ))
-    } else {
-        Err("".into())
+    let public_key_rsa = public_key.rsa();
+    match public_key_rsa {
+        Ok(rsa) => {
+            Ok((
+                std::borrow::Cow::from(rsa.e().to_vec()),
+                std::borrow::Cow::from(rsa.n().to_vec()),
+            ))
+        },
+        _ => {
+            Err("RSA Exponent and Modulus could not be extracted".into())
+        },
     }
 }

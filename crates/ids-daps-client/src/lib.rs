@@ -381,11 +381,14 @@ mod test {
 
         // Validate the DAT token
         let cache1_start = std::time::Instant::now();
-        if let Err(err) = client.validate_dat(&dat).await {
-            tracing::error!("Validation failed: {:?}", err);
-            panic!("Validation failed");
-        } else {
-            assert!(client.validate_dat(&dat).await.is_ok());
+        match client.validate_dat(&dat).await {
+            Err(err) => {
+                tracing::error!("Validation failed: {:?}", err);
+                panic!("Validation failed");
+            }
+            _ => {
+                assert!(client.validate_dat(&dat).await.is_ok());
+            }
         }
         tracing::debug!("First validation took {:?}", cache1_start.elapsed());
 
